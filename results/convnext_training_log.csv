@@ -1,0 +1,25 @@
+epoch,stage,accuracy,loss,val_accuracy,val_loss,learning_rate
+1,Head training,0.4169,1.5461,0.5628,1.0716,0.001
+2,Head training,0.5562,1.119,0.6051,0.9513,0.001
+3,Head training,0.6024,0.9974,0.6329,0.8974,0.001
+4,Head training,0.6272,0.9286,0.6546,0.8708,0.001
+5,Head training,0.6423,0.8884,0.6594,0.8605,0.001
+6,Head training,0.6532,0.8792,0.6739,0.8534,0.001
+7,Fine-tuning (AdamW),0.6831,0.8097,0.6969,0.8006,1e-05
+8,Fine-tuning (AdamW),0.6946,0.7569,0.7041,0.7678,1e-05
+9,Fine-tuning (AdamW),0.7248,0.6952,0.7041,0.7462,1e-05
+10,Fine-tuning (AdamW),0.735,0.662,0.7065,0.7263,1e-05
+11,Fine-tuning (AdamW),0.7583,0.6131,0.7138,0.7135,1e-05
+12,Fine-tuning (AdamW),0.7828,0.5571,0.7234,0.7028,1e-05
+13,Fine-tuning (AdamW),0.8018,0.5204,0.7186,0.6989,1e-05
+14,Fine-tuning (AdamW),0.7934,0.5094,0.7258,0.6897,1e-05
+15,Fine-tuning (AdamW),0.8193,0.4621,0.7174,0.6857,1e-05
+16,Fine-tuning (AdamW),0.8139,0.4538,0.7186,0.6802,1e-05
+17,Fine-tuning (AdamW),0.845,0.4078,0.7295,0.6762,1e-05
+18,Fine-tuning (AdamW),0.8604,0.3843,0.7174,0.683,1e-05
+19,Fine-tuning (AdamW),0.8677,0.3554,0.7283,0.6807,1e-05
+20,Fine-tuning (AdamW),0.8713,0.3392,0.7343,0.6778,5e-06
+21,Fine-tuning (AdamW),0.8837,0.3231,0.7391,0.675,5e-06
+22,Fine-tuning (AdamW),0.8909,0.3107,0.7391,0.6732,5e-06
+23,Fine-tuning (AdamW),0.8964,0.2878,0.7355,0.6818,5e-06
+24,Fine-tuning (AdamW),0.9018,0.281,0.7391,0.6797,5e-06

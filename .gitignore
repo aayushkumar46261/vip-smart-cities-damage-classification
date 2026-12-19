@@ -1,0 +1,26 @@
+# Raw competition data and archives
+data/
+*.zip
+
+# Generated model artifacts and large binary outputs
+artifacts/
+*.keras
+*.h5
+*.pt
+*.pth
+*.safetensors
+*.npy
+*.npz
+*.joblib
+
+# Competition submission files
+submission*.csv
+
+# Python / Jupyter / OS clutter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+Thumbs.db

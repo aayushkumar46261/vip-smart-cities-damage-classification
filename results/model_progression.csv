@@ -1,0 +1,14 @@
+method,family,val_accuracy,correct,total,notes
+MobileNetV2 (head only),Transfer Learning CNN,0.6353,526,828,Stage 1 baseline before fine-tuning
+MobileNetV2 (fine-tuned),Transfer Learning CNN,0.6667,552,828,"Last 30 layers unfrozen, lr=1e-5"
+EfficientNetB0 (initial fine-tuned),Transfer Learning CNN,0.7162,593,828,"Class-weighted, gentle augmentation, lr=2e-5"
+EfficientNetB0 (continued fine-tuned),Transfer Learning CNN,0.7271,602,828,"Unweighted loss, last 100 layers, lr=1e-5, clipnorm=1.0"
+DINOv2-base (LogReg 5-fold CV ensemble),Frozen ViT + Linear,0.7271,602,828,"5-fold OOF CV: 72.54%, C=1.0, flip TTA"
+ConvNeXt-Tiny (fine-tuned),Transfer Learning CNN,0.7391,612,828,"Mixed precision, AdamW lr=1e-5, weight_decay=1e-4"
+EfficientNetB0 + ConvNeXt-Tiny (TTA),CNN Ensemble,0.744,616,828,Equal probability average
+ConvNeXt-Tiny + Horizontal Flip TTA,Transfer Learning CNN,0.7476,619,828,2-view TTA (original + mirrored)
+DINOv2 LogReg + ConvNeXt + EfficientNet,Multi-Family Ensemble,0.7669,635,828,Equal 3-way probability average
+DINOv2 LogReg + ConvNeXt (TTA),Multi-Family Ensemble,0.7778,644,828,Equal 2-way probability average
+DINOv2 LogReg + SVM + 2x ConvNeXt (TTA),Multi-Family Ensemble,0.785,650,828,Weighted probability average
+DINOv2 RBF SVM (5-fold) + ConvNeXt (TTA),Multi-Family Ensemble,0.7862,651,828,Selected final model; equal average
+DINOv2 Global+Patch SVM + ConvNeXt (TTA),Multi-Family Ensemble,0.7862,651,828,"Higher 5-fold CV (74.74%), tied holdout"

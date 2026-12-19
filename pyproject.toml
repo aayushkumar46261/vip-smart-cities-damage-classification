@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vip-smart-cities-damage-classification"
+version = "0.1.0"
+description = "Building damage classification pipeline (CNN transfer learning + frozen DINOv2-base CV ensemble) for VIP Smart Cities Fall 2026."
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.setuptools.packages.find]
+include = ["configs*", "src*"]

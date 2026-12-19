@@ -1,0 +1,7 @@
+class,precision,recall,f1_score,support
+HvD,0.8,0.64,0.71,184
+MiD,0.57,0.55,0.56,174
+MoD,0.47,0.42,0.45,160
+UD,0.74,0.87,0.8,310
+macro avg,0.64,0.62,0.63,828
+weighted avg,0.66,0.67,0.66,828

@@ -1,0 +1,117 @@
+{
+  "project": "VIP Smart Cities for Data Science - Building Damage Classification",
+  "task": "4-class RGB image classification (224x224)",
+  "classes": {
+    "0": "HvD (Heavy Damage)",
+    "1": "MiD (Minor Damage)",
+    "2": "MoD (Moderate Damage)",
+    "3": "UD (Undamaged)"
+  },
+  "dataset": {
+    "train_total": 4138,
+    "train_split": 3310,
+    "val_split": 828,
+    "test_total": 498,
+    "class_distribution_full": {
+      "HvD": 919,
+      "MiD": 869,
+      "MoD": 799,
+      "UD": 1551
+    },
+    "class_distribution_train_split": {
+      "HvD": 735,
+      "MiD": 695,
+      "MoD": 639,
+      "UD": 1241
+    },
+    "class_weights_train": {
+      "HvD": 1.12585,
+      "MiD": 1.190647,
+      "MoD": 1.294992,
+      "UD": 0.666801
+    },
+    "majority_baseline_accuracy": 0.3744
+  },
+  "models": {
+    "mobilenetv2_baseline": {
+      "val_accuracy": 0.6667,
+      "correct": 552,
+      "total": 828
+    },
+    "efficientnetb0_initial": {
+      "val_accuracy": 0.7162,
+      "correct": 593,
+      "total": 828
+    },
+    "efficientnetb0_continued": {
+      "val_accuracy": 0.7271,
+      "correct": 602,
+      "total": 828
+    },
+    "convnext_tiny": {
+      "val_accuracy": 0.7391,
+      "correct": 612,
+      "total": 828
+    },
+    "convnext_tiny_flip_tta": {
+      "val_accuracy": 0.7476,
+      "correct": 619,
+      "total": 828
+    },
+    "dinov2_logreg_5fold_cv": {
+      "oof_accuracy": 0.7254,
+      "holdout_accuracy": 0.7271,
+      "best_C": 1.0
+    },
+    "dinov2_svm_5fold_cv": {
+      "oof_accuracy": 0.7381,
+      "best_C": 1.0
+    },
+    "dinov2_patch_svm_5fold_cv": {
+      "oof_accuracy": 0.7474,
+      "best_C": 1.0
+    },
+    "final_ensemble": {
+      "name": "DINOv2 SVM five-fold + ConvNeXt-Tiny (horizontal flip TTA)",
+      "val_accuracy": 0.7862,
+      "correct": 651,
+      "total": 828,
+      "gain_over_baseline_pp": 11.95
+    }
+  },
+  "efficientnet_confusion_matrix": {
+    "labels": [
+      "HvD",
+      "MiD",
+      "MoD",
+      "UD"
+    ],
+    "matrix": [
+      [
+        145,
+        5,
+        33,
+        1
+      ],
+      [
+        2,
+        112,
+        28,
+        32
+      ],
+      [
+        35,
+        31,
+        80,
+        14
+      ],
+      [
+        5,
+        34,
+        15,
+        256
+      ]
+    ]
+  },
+  "note": "All validation metrics come from the fixed stratified 80/20 split (seed=42). Five-fold CV was run on the 3,310 training split only. Hidden Kaggle test labels are unknown."
+}
